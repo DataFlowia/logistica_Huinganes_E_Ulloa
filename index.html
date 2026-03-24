@@ -259,10 +259,12 @@
             gap: 20px;
         }
 
+        .footer-left { flex: 1; min-width: 250px; }
         .footer-left .logo { margin-bottom: 10px; display: inline-block; }
-        .footer-right { display: flex; gap: 40px; }
+        .footer-right { display: flex; gap: 40px; flex-wrap: wrap; }
         .footer-right div p { font-size: 12px; color: var(--text-muted); text-transform: uppercase; }
-        .footer-right div a { color: #fff; text-decoration: none; font-size: 18px; }
+        .footer-right div a { color: #fff; text-decoration: none; font-size: 18px; transition: color 0.3s; }
+        .footer-right div a:hover { color: var(--primary); }
 
         @media (max-width: 768px) {
             header nav { display: none; }
@@ -288,7 +290,7 @@
     <section id="inicio" class="hero">
         <div data-aos="fade-up">
             <p class="subtitle">LOGÍSTICA</p>
-            <h1>Huinganes 2024</h1>
+            <h1>Huinganes 2026</h1>
             <p class="description">Propuesta técnica y económica para la optimización de recursos en la ruta Santiago - Región del Maule.</p>
             <a href="#presupuesto" class="btn-main">Ver Detalles de Inversión</a>
         </div>
@@ -381,7 +383,7 @@
     <section id="contacto" style="text-align: center; min-height: 60vh;">
         <div data-aos="fade-up">
             <h2 class="section-title">¿Dudas con la <span>Propuesta?</span></h2>
-            <p style="margin-bottom: 40px;">Nuestro equipo técnico está disponible para ajustar cada detalle a sus necesidades.</p>
+            <p style="margin-bottom: 40px;">Nuestro equipo técnico está disponible para ajustar cada detalle a sus necesidades para el ciclo 2026.</p>
             <a href="mailto:contacto@icasa.cl" class="btn-main" style="background: var(--secondary);">Enviar Mensaje Directo</a>
         </div>
     </section>
@@ -415,7 +417,9 @@
         window.addEventListener('scroll', () => {
             const scrolled = window.pageYOffset;
             const hero = document.querySelector('.hero');
-            hero.style.backgroundPositionY = (scrolled * 0.5) + 'px';
+            if (hero) {
+                hero.style.backgroundPositionY = (scrolled * 0.5) + 'px';
+            }
         });
     </script>
 </body>
